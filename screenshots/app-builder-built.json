@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Tu show",
+      "hasCanvas": false,
+      "bodyTextLen": 628,
+      "bodyTextHash": "4fa07a970c0e22826d0802e676b71fe716c8e4ba26393809f831eaa11caadde5",
+      "bodyTextPrefix": "EN ESCENA Tu show La persona canta, baila y el vídeo sale al ter",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Tu show",
+      "hasCanvas": false,
+      "bodyTextLen": 611,
+      "bodyTextHash": "8a460d10580e03fc4b2839150247db47c0168bcf17ffcc36be08ac3646ea490b",
+      "bodyTextPrefix": "EN ESCENA Tu show La persona canta, baila y el vídeo sale al ter",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
