@@ -49,16 +49,17 @@ function elegirVoz(femenina: boolean) {
   return [...chilenas].sort((a, b) => puntaje(b, femenina) - puntaje(a, femenina))[0] ?? null;
 }
 
-/** Camila: más fina y clara. Tomás: hombre, sin hundir el tono. Los dos en español de Chile. */
+/** Camila: más fina y clara. Tomás: grave de hombre. Los dos en español de Chile. */
 function tonoDe(femenina: boolean, voz: SpeechSynthesisVoice | null) {
   if (femenina) {
     return { pitch: 1.16, rateMul: 1.02, lang: "es-CL" };
   }
   const nombre = voz ? `${voz.name} ${voz.voiceURI ?? ""}`.toLowerCase() : "";
   const esHombre = HOMBRE.test(nombre) && !MUJER.test(nombre);
+  // Sin bajar de 0,65: más grave suena a robot. 0,68 ya no se confunde con Camila.
   return {
-    pitch: esHombre ? 1 : 0.9,
-    rateMul: 0.98,
+    pitch: esHombre ? 0.82 : 0.68,
+    rateMul: 1,
     lang: "es-CL",
   };
 }
@@ -104,7 +105,7 @@ export function decir(texto: string, opciones: Opciones): Promise<void> {
       frase.rate = Math.min(1.2, Math.max(0.85, opciones.rate * tono.rateMul));
       frase.pitch = tono.pitch;
       frase.volume = 1;
-      if (voz) frase.voice = voz;
+      if (voz && (opciones.femenina || tono.pitch >= 0.8)) frase.voice = voz;
 
       const inicio = performance.now();
       const tope = window.setTimeout(cerrar, topeMs);
