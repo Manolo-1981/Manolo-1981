@@ -10,6 +10,7 @@ const MUJER =
 const HOMBRE =
   /male|hombre|\bman\b|jorge|diego|pablo|[aá]lvaro|enrique|raul|ra[uú]l|andr[eé]s|tomas|tom[aá]s|alonso|carlos|miguel|juan|david|sergio/;
 const CLARA = /natural|neural|wavenet|premium|enhanced|google|network/;
+const TOSCA = /compact|espeak|pico|rhvoice/;
 
 function langDe(voz: SpeechSynthesisVoice) {
   return voz.lang.toLowerCase().replaceAll("_", "-");
@@ -32,33 +33,26 @@ function puntaje(voz: SpeechSynthesisVoice, femenina: boolean) {
 
   const mujer = MUJER.test(nombre);
   const hombre = HOMBRE.test(nombre);
-  if (femenina && mujer) puntos += 32;
+  if (femenina && mujer) puntos += 36;
   if (!femenina && hombre) puntos += 48;
-  if (femenina && hombre) puntos -= 26;
+  if (femenina && hombre) puntos -= 30;
   if (!femenina && mujer) puntos -= 36;
-  if (CLARA.test(nombre)) puntos += 10;
+  if (CLARA.test(nombre)) puntos += 18;
+  if (TOSCA.test(nombre)) puntos -= 24;
   return puntos;
 }
 
 function elegirVoz(femenina: boolean) {
   const voces = window.speechSynthesis?.getVoices() ?? [];
-  if (!voces.length) return null;
-  if (!femenina) {
-    const chilenas = voces.filter(esChile);
-    if (chilenas.length) {
-      return [...chilenas].sort((a, b) => puntaje(b, false) - puntaje(a, false))[0] ?? null;
-    }
-    return null;
-  }
-  const espanol = voces.filter((voz) => langDe(voz).startsWith("es"));
-  const base = espanol.length ? espanol : voces;
-  return [...base].sort((a, b) => puntaje(b, true) - puntaje(a, true))[0] ?? null;
+  const chilenas = voces.filter(esChile);
+  if (!chilenas.length) return null;
+  return [...chilenas].sort((a, b) => puntaje(b, femenina) - puntaje(a, femenina))[0] ?? null;
 }
 
-/** Tomás: hombre, dicción clara, español de Chile. El tono no se hunde para que se entienda. */
+/** Camila: más fina y clara. Tomás: hombre, sin hundir el tono. Los dos en español de Chile. */
 function tonoDe(femenina: boolean, voz: SpeechSynthesisVoice | null) {
   if (femenina) {
-    return { pitch: 1.08, rateMul: 1, lang: voz?.lang || "es-CL" };
+    return { pitch: 1.16, rateMul: 1.02, lang: "es-CL" };
   }
   const nombre = voz ? `${voz.name} ${voz.voiceURI ?? ""}`.toLowerCase() : "";
   const esHombre = HOMBRE.test(nombre) && !MUJER.test(nombre);
