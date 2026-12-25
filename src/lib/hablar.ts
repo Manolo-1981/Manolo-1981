@@ -6,51 +6,66 @@ type Opciones = {
 let generacion = 0;
 
 const MUJER =
-  /female|mujer|woman|paulina|m[oó]nica|elvira|luc[ií]a|helena|sof[ií]a|camila|sabina|laura|francisca|dalia|elena|paola|mar[ií]a/;
+  /female|mujer|woman|paulina|m[oó]nica|elvira|luc[ií]a|helena|sof[ií]a|camila|sabina|laura|francisca|dalia|elena|paola|mar[ií]a|catalina|paloma/;
 const HOMBRE =
   /male|hombre|\bman\b|jorge|diego|pablo|[aá]lvaro|enrique|raul|ra[uú]l|andr[eé]s|tomas|tom[aá]s|alonso|carlos|miguel|juan|david|sergio/;
+const CLARA = /natural|neural|wavenet|premium|enhanced|google|network/;
+
+function langDe(voz: SpeechSynthesisVoice) {
+  return voz.lang.toLowerCase().replaceAll("_", "-");
+}
+
+function esChile(voz: SpeechSynthesisVoice) {
+  const nombre = `${voz.name} ${voz.voiceURI ?? ""}`.toLowerCase();
+  return langDe(voz).startsWith("es-cl") || nombre.includes("chile");
+}
 
 function puntaje(voz: SpeechSynthesisVoice, femenina: boolean) {
   const nombre = `${voz.lang} ${voz.name} ${voz.voiceURI ?? ""}`.toLowerCase();
-  const lang = voz.lang.toLowerCase().replaceAll("_", "-");
+  const lang = langDe(voz);
   let puntos = 0;
 
-  if (!lang.startsWith("es")) puntos -= 40;
-  else if (lang.startsWith("es-cl")) puntos += femenina ? 28 : 8;
-  else if (lang.startsWith("es-mx")) puntos += femenina ? 8 : 30;
-  else if (lang.startsWith("es-us")) puntos += femenina ? 6 : 18;
-  else if (lang.startsWith("es-es")) puntos += femenina ? 20 : 14;
-  else puntos += 10;
+  if (esChile(voz)) puntos += 80;
+  else if (!lang.startsWith("es")) puntos -= 40;
+  else if (lang.startsWith("es-es")) puntos += 14;
+  else puntos += 6;
 
   const mujer = MUJER.test(nombre);
   const hombre = HOMBRE.test(nombre);
   if (femenina && mujer) puntos += 32;
-  if (!femenina && hombre) puntos += 40;
+  if (!femenina && hombre) puntos += 48;
   if (femenina && hombre) puntos -= 26;
-  if (!femenina && mujer) puntos -= 30;
-  if (voz.localService) puntos += 3;
+  if (!femenina && mujer) puntos -= 36;
+  if (CLARA.test(nombre)) puntos += 10;
   return puntos;
 }
 
 function elegirVoz(femenina: boolean) {
   const voces = window.speechSynthesis?.getVoices() ?? [];
-  const espanol = voces.filter((voz) => voz.lang.toLowerCase().startsWith("es"));
+  if (!voces.length) return null;
+  if (!femenina) {
+    const chilenas = voces.filter(esChile);
+    if (chilenas.length) {
+      return [...chilenas].sort((a, b) => puntaje(b, false) - puntaje(a, false))[0] ?? null;
+    }
+    return null;
+  }
+  const espanol = voces.filter((voz) => langDe(voz).startsWith("es"));
   const base = espanol.length ? espanol : voces;
-  if (!base.length) return null;
-  return [...base].sort((a, b) => puntaje(b, femenina) - puntaje(a, femenina))[0] ?? null;
+  return [...base].sort((a, b) => puntaje(b, true) - puntaje(a, true))[0] ?? null;
 }
 
-/** Tomás suena más grave y un poco más lento. Si el teléfono no tiene voz de hombre, se baja el tono. */
+/** Tomás: hombre, dicción clara, español de Chile. El tono no se hunde para que se entienda. */
 function tonoDe(femenina: boolean, voz: SpeechSynthesisVoice | null) {
   if (femenina) {
-    return { pitch: 1.12, rateMul: 1, lang: voz?.lang || "es-CL" };
+    return { pitch: 1.08, rateMul: 1, lang: voz?.lang || "es-CL" };
   }
   const nombre = voz ? `${voz.name} ${voz.voiceURI ?? ""}`.toLowerCase() : "";
   const esHombre = HOMBRE.test(nombre) && !MUJER.test(nombre);
   return {
-    pitch: esHombre ? 0.84 : 0.7,
-    rateMul: 0.92,
-    lang: voz?.lang || "es-MX",
+    pitch: esHombre ? 1 : 0.9,
+    rateMul: 0.98,
+    lang: "es-CL",
   };
 }
 
@@ -92,8 +107,9 @@ export function decir(texto: string, opciones: Opciones): Promise<void> {
       const voz = elegirVoz(opciones.femenina);
       const tono = tonoDe(opciones.femenina, voz);
       frase.lang = tono.lang;
-      frase.rate = Math.min(1.35, Math.max(0.65, opciones.rate * tono.rateMul));
+      frase.rate = Math.min(1.2, Math.max(0.85, opciones.rate * tono.rateMul));
       frase.pitch = tono.pitch;
+      frase.volume = 1;
       if (voz) frase.voice = voz;
 
       const inicio = performance.now();

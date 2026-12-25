@@ -154,7 +154,9 @@ export function MesaAbierta() {
         </div>
         <p className="flex shrink-0 items-center gap-2 text-xs font-medium tracking-wide text-paper uppercase">
           <span
-            className={`inline-block size-2.5 rounded-full ${fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"}`}
+            className={`inline-block size-2.5 rounded-full ${
+              fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"
+            }`}
             aria-hidden
           />
           {fase === "playing" ? "Al aire" : fase === "ended" ? "Cierre" : "En cabina"}
@@ -254,7 +256,7 @@ export function MesaAbierta() {
             {indice + 1} / {lines.length}
             <span className="hidden sm:inline">
               {" "}
-              · {conVoz ? "Voces en español de este dispositivo" : "Sin voz: la diapositiva avanza igual"}
+              · {conVoz ? "Tomás en español de Chile" : "Sin voz: la diapositiva avanza igual"}
             </span>
           </p>
         </div>
