@@ -150,13 +150,11 @@ export function MesaAbierta() {
         <div>
           <p className="text-xs font-medium tracking-wide text-brass uppercase">Ley N° 19.925</p>
           <h1 className="font-display text-3xl leading-none text-paper text-balance sm:text-4xl">Mesa Abierta</h1>
-          <p className="mt-1 text-sm text-paper/70">Podcast de la Ley de Alcoholes · Camila pregunta, Tomás responde</p>
+          <p className="mt-1 text-sm text-paper/70">Consulta gratuita de la Ley de Alcoholes · Camila pregunta, Tomás responde</p>
         </div>
         <p className="flex shrink-0 items-center gap-2 text-xs font-medium tracking-wide text-paper uppercase">
           <span
-            className={`inline-block size-2.5 rounded-full ${
-              fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"
-            }`}
+            className={`inline-block size-2.5 rounded-full ${fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"}`}
             aria-hidden
           />
           {fase === "playing" ? "Al aire" : fase === "ended" ? "Cierre" : "En cabina"}
@@ -256,7 +254,7 @@ export function MesaAbierta() {
             {indice + 1} / {lines.length}
             <span className="hidden sm:inline">
               {" "}
-              · {conVoz ? "Tomás en español de Chile" : "Sin voz: la diapositiva avanza igual"}
+              · {conVoz ? "Camila y Tomás en español de Chile" : "Sin voz: la diapositiva avanza igual"}
             </span>
           </p>
         </div>

@@ -88,6 +88,11 @@ export const slides: Record<string, Slide> = {
         title: "No es un catálogo de tragos",
         body: "La ley organiza el negocio del alcohol y la información al público. El detalle fino del horario local vive, además, en la ordenanza de cada municipalidad.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 1: expendio, etiquetado, publicidad, prevención y rehabilitación del alcoholismo, sanciones y procedimiento. La mención de etiquetado y publicidad fue añadida por la Ley N° 21.363.",
+      },
     ],
   },
   patente: {
@@ -119,11 +124,16 @@ export const slides: Record<string, Slide> = {
         kind: "warn",
         text: "Artículo 5. El valor en pesos cambia con la UTM del día del pago. No se convierte aquí a una cifra fija.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 2: la patente de alcoholes, otorgada por la municipalidad, es distinta de la patente comercial y debe estar pagada antes de funcionar. Artículo 5: pago semestral en enero y julio, según la UTM del día; multas de 10 y 20 UTM, y clausura definitiva si se insiste.",
+      },
     ],
   },
   letras: {
     id: "letras",
-    kicker: "Artículo 3",
+    kicker: "Artículos 3 y 7",
     title: "La letra manda, no el nombre del local",
     beats: [
       {
@@ -176,6 +186,11 @@ export const slides: Record<string, Slide> = {
         kind: "warn",
         text: "El artículo 7 pone cupo comunal a las letras A, E, F y H. La P, de supermercado, no entra en ese cupo. La música en vivo del restaurante diurno viene de la Ley N° 20.591.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 3: la letra y el valor semestral según cómo se vende el alcohol (A 1 UTM, H 1,5, P 3, C 1,2, E 2, D 3,5 y peña 3). Artículo 7: cupo comunal de las letras A, E, F y H. Ley N° 20.591: música en vivo en el restaurante diurno.",
+      },
     ],
   },
   inhabilidades: {
@@ -205,6 +220,11 @@ export const slides: Record<string, Slide> = {
       {
         kind: "warn",
         text: "Al promulgarse, el N° 1 decía intendentes y gobernadores: esa función hoy es de los delegados presidenciales. Un club con personalidad jurídica solo puede obtener patente con informe anual favorable de la Prefectura de Carabineros.",
+      },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 4: lista cerrada. No pueden obtener patente las autoridades que el artículo nombra, los funcionarios fiscales o municipales, quien tenga condena por crimen o simple delito, el dueño o administrador de un local clausurado en forma definitiva, los consejeros regionales, los concejales y los menores de 18 años.",
       },
     ],
   },
@@ -251,6 +271,11 @@ export const slides: Record<string, Slide> = {
         kind: "warn",
         text: "El alcalde, con acuerdo fundado del concejo, puede fijar horarios distintos por zona de la comuna, pero dentro de estos márgenes. Por eso dos comunas no siempre cierran igual.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 21: horarios de venta para llevar (09:00 a 01:00), al por mayor (10:00 a 22:00), consumo en el local (10:00 a 04:00) y discoteca (19:00 a 04:00), con las ampliaciones de sábado y feriado, y la excepción del 1 de enero y Fiestas Patrias. El mismo artículo permite al alcalde, con acuerdo del concejo, mover el horario por zona sin salir de esos márgenes.",
+      },
     ],
   },
   menores: {
@@ -292,11 +317,16 @@ export const slides: Record<string, Slide> = {
         kind: "warn",
         text: "La misma pena del dueño corre si induce a menores a consumir, de forma directa o por publicidad. «Prisión» aquí es pena de días, no presidio de años. Reforma de montos: Ley N° 21.363.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 29: prohibido el ingreso de menores de 18 a cabaré, cantina, bar, taberna y a la discoteca donde se vende alcohol; hay que pedir cédula. Artículo 42: prohibido vender, regalar o suministrar alcohol a un menor, en cualquier local. Los montos del dueño o administrador quedaron en la Ley N° 21.363.",
+      },
     ],
   },
   publicidad: {
     id: "publicidad",
-    kicker: "Ley N° 21.363",
+    kicker: "Arts. 40 bis a 47 quáter",
     title: "La botella y la pantalla",
     beats: [
       {
@@ -333,11 +363,16 @@ export const slides: Record<string, Slide> = {
         kind: "warn",
         text: "Infringir el artículo 40 ter no se paga en UTM: la multa es de 20 a 200 unidades tributarias anuales. En reincidencia, el 47 quáter permite doblarla.",
       },
+      {
+        kind: "point",
+        title: "Artículos de este módulo",
+        body: "Artículo 40 bis: advertencia en el envase y en la caja promocional. Artículo 40 ter: televisión solo de 22:00 a 06:00; radio vedada de 16:00 a 18:00; nada dirigido solo a menores. Artículo 47 bis: 5 a 200 UTM y comiso si falta la advertencia. Artículo 47 ter: 20 a 200 UTA si se infringe la publicidad. Artículo 47 quáter: la reincidencia puede doblar la sanción. Todos, incorporados o ajustados por la Ley N° 21.363.",
+      },
     ],
   },
   cierre: {
     id: "cierre",
-    kicker: "Para quien abre un local",
+    kicker: "Consulta libre",
     title: "La ley nacional no va sola",
     beats: [
       {
@@ -346,7 +381,12 @@ export const slides: Record<string, Slide> = {
       },
       {
         kind: "warn",
-        text: "Mesa Abierta es un resumen educativo. No reemplaza el texto oficial ni una asesoría. Contraste siempre la versión vigente en la Biblioteca del Congreso Nacional.",
+        text: "Mesa Abierta es un resumen educativo y gratuito. Quien entra desde internet no paga. No reemplaza el texto oficial ni una asesoría. Contraste siempre la versión vigente en la Biblioteca del Congreso Nacional.",
+      },
+      {
+        kind: "point",
+        title: "Artículos que cubre el programa",
+        body: "1 objeto; 2 y 5 patente y multa; 3 y 7 letras y cupos; 4 inhabilidades; 21 horarios; 29 y 42 menores; 40 bis, 40 ter, 47 bis, 47 ter y 47 quáter etiqueta y publicidad. La ordenanza municipal completa el horario de la comuna.",
       },
     ],
   },
@@ -397,6 +437,15 @@ export const lines: Line[] = [
     say: "El texto se publicó el diecinueve de enero de dos mil cuatro. Años después, la Ley veintiún mil trescientos sesenta y tres le puso nombre y apellido al etiquetado y a la publicidad. De eso hablamos al final.",
   },
   {
+    id: "a-objeto-4",
+    speaker: "tomas",
+    chapter: "ley",
+    chip: "La ley",
+    slideId: "objeto",
+    reveal: 4,
+    say: "El artículo competente de este módulo es uno solo: el primero. Ahí cabe el expendio, el etiquetado, la publicidad, la prevención y la rehabilitación del alcoholismo, y las sanciones con su procedimiento.",
+  },
+  {
     id: "q-patente",
     speaker: "camila",
     chapter: "patente",
@@ -439,6 +488,15 @@ export const lines: Line[] = [
     slideId: "patente",
     reveal: 4,
     say: "Ojo con convertir eso a pesos en una diapositiva: la U T M cambia todos los meses. La ley habla en unidades, no en una cifra congelada.",
+  },
+  {
+    id: "a-patente-5",
+    speaker: "tomas",
+    chapter: "patente",
+    chip: "La patente",
+    slideId: "patente",
+    reveal: 5,
+    say: "Los artículos de este módulo son el dos y el cinco. El dos exige la patente de alcoholes, municipal y pagada antes de abrir. El cinco fija el pago de enero y julio, y las multas de diez y veinte U T M si se funciona sin ella.",
   },
   {
     id: "q-letras",
@@ -521,6 +579,15 @@ export const lines: Line[] = [
     say: "Y un aviso de cupos: el artículo siete limita, por comuna, las patentes de las letras A, E, F y H. Cuando ese cupo está lleno, no sale una patente nueva aunque el local esté listo.",
   },
   {
+    id: "a-letras-9",
+    speaker: "tomas",
+    chapter: "letras",
+    chip: "Las letras",
+    slideId: "letras",
+    reveal: 9,
+    say: "Para consultar este módulo, el artículo tres es la letra y el valor. El artículo siete es el cupo de las letras A, E, F y H. La música en vivo del restaurante diurno no está en la diecinueve mil novecientos veinticinco: la puso la Ley veinte mil quinientos noventa y uno.",
+  },
+  {
     id: "q-inh",
     speaker: "camila",
     chapter: "inhabilidades",
@@ -572,6 +639,15 @@ export const lines: Line[] = [
     slideId: "inhabilidades",
     reveal: 5,
     say: "Una nota de lectura. Cuando la ley se publicó, ese primer número decía intendentes y gobernadores. Hoy esa función corresponde a los delegados presidenciales. Y un club con personalidad jurídica solo puede obtener la patente con un informe favorable, cada año, de la Prefectura de Carabineros.",
+  },
+  {
+    id: "a-inh-6",
+    speaker: "tomas",
+    chapter: "inhabilidades",
+    chip: "Prohibidos",
+    slideId: "inhabilidades",
+    reveal: 6,
+    say: "Todo esto es el artículo cuatro. Es la lista competente: autoridades, funcionarios, condenados por crimen o simple delito, dueños de un local clausurado en forma definitiva, consejeros regionales, concejales y menores de dieciocho años.",
   },
   {
     id: "q-hora",
@@ -645,6 +721,15 @@ export const lines: Line[] = [
     say: "Y el matiz municipal, que es donde muchos se confunden. El alcalde, con acuerdo fundado del concejo, puede fijar horarios distintos según la zona de la comuna. Siempre dentro de los márgenes que acabo de leer. Por eso dos comunas vecinas no cierran necesariamente a la misma hora.",
   },
   {
+    id: "a-hora-8",
+    speaker: "tomas",
+    chapter: "horarios",
+    chip: "Horarios",
+    slideId: "horarios",
+    reveal: 8,
+    say: "El artículo competente es el veintiuno. Ahí están el horario para llevar, el del por mayor, el del consumo en el local, el de la discoteca, las ampliaciones de sábado y feriado, y la facultad del alcalde para mover la hora por zona.",
+  },
+  {
     id: "q-menor",
     speaker: "camila",
     chapter: "menores",
@@ -705,6 +790,15 @@ export const lines: Line[] = [
     slideId: "menores",
     reveal: 6,
     say: "La misma pena corre si el dueño o el administrador induce a menores a consumir, de forma directa o por medio de publicidad. Y una precisión, para no asustar de más ni de menos: esa prisión es pena de días. No es presidio de años. Los montos del dueño quedaron así con la Ley veintiún mil trescientos sesenta y tres.",
+  },
+  {
+    id: "a-menor-7",
+    speaker: "tomas",
+    chapter: "menores",
+    chip: "Menores",
+    slideId: "menores",
+    reveal: 7,
+    say: "Dos artículos, y no se reemplazan. El veintinueve es la puerta del local. El cuarenta y dos es vender, regalar o suministrar la botella a un menor, en cualquier establecimiento.",
   },
   {
     id: "q-pub",
@@ -769,6 +863,15 @@ export const lines: Line[] = [
     say: "Un detalle que casi nadie retiene. Infringir el horario de publicidad no se cobra en U T M mensuales. La multa del artículo cuarenta y siete ter va de veinte a doscientas unidades tributarias anuales. La anual, no la mensual.",
   },
   {
+    id: "a-pub-7",
+    speaker: "tomas",
+    chapter: "publicidad",
+    chip: "Publicidad",
+    slideId: "publicidad",
+    reveal: 7,
+    say: "Los artículos de este módulo son el cuarenta bis, el cuarenta ter, el cuarenta y siete bis, el cuarenta y siete ter y el cuarenta y siete quáter. Etiqueta, horario de aviso, multa por la advertencia, multa en unidades anuales, y la reincidencia.",
+  },
+  {
     id: "q-cierre",
     speaker: "camila",
     chapter: "cierre",
@@ -792,16 +895,25 @@ export const lines: Line[] = [
     chip: "Cierre",
     slideId: "cierre",
     reveal: 2,
-    say: "Y una cautela de este micrófono. Mesa Abierta explica. No reemplaza el texto oficial ni una asesoría. La versión que vale es la vigente en la Biblioteca del Congreso Nacional. Camila, devolvemos el aire.",
+    say: "Y una cautela de este micrófono. Mesa Abierta explica, y quien entra desde internet no paga nada. No reemplaza el texto oficial ni una asesoría. La versión que vale es la vigente en la Biblioteca del Congreso Nacional.",
+  },
+  {
+    id: "a-cierre-3",
+    speaker: "tomas",
+    chapter: "cierre",
+    chip: "Cierre",
+    slideId: "cierre",
+    reveal: 3,
+    say: "Para consultar después, el mapa es este. Artículo uno, el objeto. Dos y cinco, la patente y la multa. Tres y siete, las letras y el cupo. Cuatro, las inhabilidades. Veintiuno, el horario. Veintinueve y cuarenta y dos, los menores. Y del cuarenta bis al cuarenta y siete quáter, la etiqueta y la publicidad. Camila, devolvemos el aire.",
   },
   {
     id: "despide",
     speaker: "camila",
     chapter: "cierre",
     chip: "Cierre",
-    say: "Así cerramos el programa uno. Si quiere repetir una letra, un horario o la multa, elija el capítulo: la diapositiva vuelve a escribirse desde el principio. Buenas noches.",
+    say: "Así cerramos el programa uno. Si quiere repetir una letra, un horario o un artículo, elija el capítulo: la diapositiva vuelve a escribirse desde el principio. Consultar esto no tiene costo. Buenas noches.",
     slideId: "cierre",
-    reveal: 2,
+    reveal: 3,
   },
 ];
 
