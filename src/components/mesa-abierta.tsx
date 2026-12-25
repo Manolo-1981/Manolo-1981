@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { cast, chapters, lines, slides, type Beat, type Line, type SpeakerId } from "@/data/programa";
 import { callar, decir, hayVoces } from "@/lib/hablar";
+import { ConsultasPublico } from "@/components/consultas-publico";
 
 type Fase = "idle" | "playing" | "paused" | "ended";
+type Vista = "norma" | "consultas";
 
 const velocidades = [
   { id: "lenta", valor: 0.92, etiqueta: "Lenta" },
@@ -21,6 +23,7 @@ export function MesaAbierta() {
   const [fase, setFase] = useState<Fase>("idle");
   const [velocidad, setVelocidad] = useState(1);
   const [conVoz, setConVoz] = useState(true);
+  const [vista, setVista] = useState<Vista>("norma");
   const indiceRef = useRef(0);
   const faseRef = useRef<Fase>("idle");
   const velocidadRef = useRef(1);
@@ -140,27 +143,66 @@ export function MesaAbierta() {
     setVelocidad(valor);
   }
 
+  function abrirVista(siguiente: Vista) {
+    if (siguiente !== "norma" && faseRef.current === "playing") fijarFase("paused");
+    if (siguiente !== "norma") interrumpir();
+    setVista(siguiente);
+  }
+
   const progreso = indice / (lines.length - 1);
   const etiquetaPlay =
     fase === "playing" ? "Pausar" : fase === "paused" ? "Seguir" : fase === "ended" ? "Otra vez" : "Escuchar";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 lg:h-dvh lg:overflow-hidden lg:px-6">
+    <main
+      className={`mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 lg:px-6 ${
+        vista === "norma" ? "lg:h-dvh lg:overflow-hidden" : ""
+      }`}
+    >
       <header className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium tracking-wide text-brass uppercase">Ley N° 19.925</p>
           <h1 className="font-display text-3xl leading-none text-paper text-balance sm:text-4xl">Mesa Abierta</h1>
-          <p className="mt-1 text-sm text-paper/70">Consulta gratuita de la Ley de Alcoholes · Camila pregunta, Tomás responde</p>
+          <p className="mt-1 text-sm text-paper/70">
+            {vista === "norma"
+              ? "Primero la normativa, sin costo · Camila pregunta, Tomás responde"
+              : "Después, la consulta del público, con costo"}
+          </p>
         </div>
         <p className="flex shrink-0 items-center gap-2 text-xs font-medium tracking-wide text-paper uppercase">
           <span
-            className={`inline-block size-2.5 rounded-full ${fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"}`}
+            className={`inline-block size-2.5 rounded-full ${
+              vista === "norma" && fase === "playing" ? "lamp-live bg-brass" : "bg-paper/30"
+            }`}
             aria-hidden
           />
-          {fase === "playing" ? "Al aire" : fase === "ended" ? "Cierre" : "En cabina"}
+          {vista === "consultas" ? "Con costo" : fase === "playing" ? "Al aire" : fase === "ended" ? "Cierre" : "En cabina"}
         </p>
       </header>
 
+      <div className="flex gap-2" role="tablist" aria-label="Partes del programa">
+        <button
+          type="button"
+          onClick={() => abrirVista("norma")}
+          className={`h-11 rounded-full px-4 text-sm font-medium ${vista === "norma" ? "bg-paper text-ink" : "bg-paper/10 text-paper"}`}
+          aria-pressed={vista === "norma"}
+        >
+          Normativa
+        </button>
+        <button
+          type="button"
+          onClick={() => abrirVista("consultas")}
+          className={`h-11 rounded-full px-4 text-sm font-medium ${vista === "consultas" ? "bg-wine text-paper" : "bg-paper/10 text-paper"}`}
+          aria-pressed={vista === "consultas"}
+        >
+          Consultas del público · con costo
+        </button>
+      </div>
+
+      {vista === "consultas" ? (
+        <ConsultasPublico modulos={chapters.filter((capitulo) => capitulo.id !== "cierre")} />
+      ) : (
+        <>
       <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-4">
         <aside className="grid grid-cols-2 gap-3 lg:col-span-1 lg:grid-cols-1 lg:content-start">
           <Rostro id="camila" activo={hablando === "camila"} atenuado={hablando !== null && hablando !== "camila"} />
@@ -259,6 +301,8 @@ export function MesaAbierta() {
           </p>
         </div>
       </div>
+        </>
+      )}
     </main>
   );
 }
